@@ -1,0 +1,10 @@
+data/
+weights/
+venv/
+.env/
+__pycache__/
+.ipynb_checkpoints/
+kaggle.json
+model_architecture.json
+api_key_brain_mri.txt
+
