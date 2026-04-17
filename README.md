@@ -27,9 +27,7 @@ The goal is to evaluate:
 
 ## 🖼️ Example MRI Images
 
-```id="v1l1u8"
 ![Sample MRI](assets/sample_images.png)
-```
 
 ---
 
@@ -250,7 +248,7 @@ project/
 ├── 02_cnn_baseline.ipynb
 ├── 03_vit_transfer.ipynb
 │
-├── saved_weights/
+├── weights/
 │   ├── best_cnn.weights.h5
 │   ├── best_phase2.weights.h5
 │
@@ -322,13 +320,15 @@ model.load_weights("weights/best_cnn.weights.h5")
 [Google Drive Folder](https://drive.google.com/drive/folders/1FVfUxX1rowfxLiUjw5MG_VB8FCyDGCYo?usp=drive_link)
 
 After downloading, place the files as follows:
-
+```id="bn0p0u"
 project/
 └── weights/
        └── best_cnn.weights.h5
        └── best_vit.weights.h5
-       
+```
+     
 🔄 Loading the CNN Model
+```python id="y62k2o"
 model = build_cnn_model()
 model.load_weights("weights/best_cnn.weights.h5")
 
@@ -337,12 +337,15 @@ model.compile(
     loss="categorical_crossentropy",
     metrics=["accuracy"]
 )
+```
+
 🔄 Loading the ViT Model
+```python id="y62k2o"
 from transformers import TFViTModel
 
 model = TFViTModel.from_pretrained("google/vit-base-patch16-224")
 model.load_weights("weights/best_phase2.weights.h5")
-
+```
 ⚠️ Notes
 These are weights only, not full serialized models
 You must rebuild the model architecture before loading weights
@@ -399,15 +402,13 @@ Ensure TensorFlow and Transformers dependencies are installed correctly
 
 ## 📸  Predictions / Confusion Matrix
 
-```id="v1l1u8"
 ![Sample MRI](assets/cnn_confusion_matrix.png)
-```
-```id="v1l1u8"
+
+
 ![Sample MRI](assets/vit_transfer_confusion.png)
-```
-```id="v1l1u8"
+
 ![Sample MRI](assets/full_comparison.png)
-```
+
 ---
 
 ## 📬 Contact
